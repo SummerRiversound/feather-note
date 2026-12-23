@@ -1,6 +1,6 @@
 # 새찍도감 개인정보 처리방침 / Feather Note Privacy Policy / プライバシーポリシー / Datenschutzerklärung
 
-최종 수정: 2026-10-14 · Last updated: 2026-10-14 · 最終更新: 2026-10-14 · Letzte Änderung: 2026-10-14
+최종 수정: 2026-12-23 · Last updated: 2026-12-23 · 最終更新: 2026-12-23 · Letzte Änderung: 2026-12-23
 
 
 ## 한국어
@@ -22,7 +22,8 @@
 
 위치 권한은 선택입니다. 허용하면 관찰을 어느 지역 도감에 넣을지 판단하고 지도를 내 위치로 옮기는
 데 쓰이며, 좌표는 기기의 관찰 기록에 저장됩니다. 거부해도 지역을 직접 고르면 모든 기능을 그대로 쓸 수 있습니다.
-설정에서 저장 정밀도를 정확한 좌표·대략적 위치·지명만 중에서 고를 수 있습니다.
+CSV로 내보낼 때 좌표 정밀도를 정확한 좌표·대략적 위치·지명만 중에서 고를 수 있습니다. 기록과 백업 파일에는 정확한
+좌표가 저장됩니다.
 
 ### 지도
 
@@ -79,8 +80,9 @@ transmitted anywhere for recognition.
 
 Location access is optional. If granted, it is used to decide which regional guide a sighting belongs
 to and to move the map to where you are, and the coordinates are stored in that sighting on your device. If you decline, you can
-pick the region by hand and every feature still works. Settings let you choose how precisely a
-location is stored: exact coordinates, a coarse area, or the place name only.
+pick the region by hand and every feature still works. When you export to CSV, you can choose how precise the
+coordinates are: exact coordinates, a coarse area, or the place name only. Your sightings and backup files
+store exact coordinates.
 
 ### Map
 
@@ -138,7 +140,8 @@ summer.riversound@gmail.com
 
 位置情報の許可は任意です。許可すると、観察をどの地域の図鑑に入れるかの判断と、地図を現在地へ動かすことに使われ、
 座標は端末の観察記録に保存されます。許可しなくても、地域を自分で選べばすべての機能をそのまま使えます。
-設定で、保存する精度を「正確な座標」「丸める（約1km）」「地名のみ」から選べます。
+CSVに書き出すときの座標の精度を「正確な座標」「丸める（約1km）」「地名のみ」から選べます。
+記録とバックアップファイルには正確な座標が保存されます。
 
 ### 地図
 
@@ -196,8 +199,9 @@ Bestimmung nirgendwohin übertragen.
 
 Der Standortzugriff ist freiwillig. Wenn du ihn erlaubst, wird damit entschieden, zu welchem Gebiet eine Beobachtung
 gehört, und die Karte an deinen Standort bewegt; die Koordinaten werden in dieser Beobachtung auf deinem Gerät gespeichert.
-Wenn du ablehnst, kannst du das Gebiet von Hand wählen, und alle Funktionen bleiben nutzbar. In den Einstellungen wählst
-du, wie genau ein Standort gespeichert wird: exakte Koordinaten, gerundet (ca. 1 km) oder nur der Ortsname.
+Wenn du ablehnst, kannst du das Gebiet von Hand wählen, und alle Funktionen bleiben nutzbar. Beim CSV-Export
+kannst du wählen, wie genau die Koordinaten sind: exakte Koordinaten, gerundet (ca. 1 km) oder nur der Ortsname. In deinen
+Beobachtungen und Backup-Dateien werden exakte Koordinaten gespeichert.
 
 ### Karte
 
