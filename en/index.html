@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="../">
-<title>Feather Note — a bird dex that fills as you photograph</title>
-<meta name="description" content="Photograph a bird and it gets its name; that photo becomes its dex plate. No account, and identification runs on your phone.">
+<title>Feather Note — bird identifier app and photo dex</title>
+<meta name="description" content="Photograph a bird and your phone suggests its name, offline. Each photo fills a slot in your dex of 783 species. A birdwatching app for iPhone and Android.">
 <link rel="canonical" href="https://summerriversound.github.io/feather-note/en/">
 <link rel="alternate" hreflang="ko" href="https://summerriversound.github.io/feather-note/ko/">
 <link rel="alternate" hreflang="en" href="https://summerriversound.github.io/feather-note/en/">
@@ -29,6 +29,7 @@
 <meta name="twitter:image" content="https://summerriversound.github.io/feather-note/img/og-en.png">
 <meta name="twitter:image:alt" content="Feather Note's name beside a sparrow in a camera viewfinder and three birds in dex plates">
 <meta name="apple-itunes-app" content="app-id=6822205220, app-argument=https://summerriversound.github.io/feather-note/en/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://summerriversound.github.io/feather-note/#app","name":"Feather Note","alternateName":["새찍도감"],"description":"Photograph a bird, get its name from a model on your phone, and watch that photo fill a slot in your own dex. 783 species in eight realms. No account, no ads, one purchase.","applicationCategory":"ReferenceApplication","operatingSystem":"iOS 16.4+, Android 10+","image":"https://summerriversound.github.io/feather-note/img/icon.png","offers":{"@type":"Offer","price":"2.99","priceCurrency":"USD","url":"https://apps.apple.com/app/id6822205220"},"publisher":{"@type":"Organization","name":"SummerRiversound"},"installUrl":["https://apps.apple.com/app/id6822205220","https://play.google.com/store/apps/details?id=com.feathernote.app"]},{"@type":"WebSite","@id":"https://summerriversound.github.io/feather-note/#site","url":"https://summerriversound.github.io/feather-note/","name":"Feather Note","inLanguage":["ko","en","ja"],"publisher":{"@type":"Organization","name":"SummerRiversound"}},{"@type":"WebPage","@id":"https://summerriversound.github.io/feather-note/en/#page","url":"https://summerriversound.github.io/feather-note/en/","name":"Feather Note — bird identifier app and photo dex","description":"Photograph a bird and your phone suggests its name, offline. Each photo fills a slot in your dex of 783 species. A birdwatching app for iPhone and Android.","inLanguage":"en","isPartOf":{"@id":"https://summerriversound.github.io/feather-note/#site"},"about":{"@id":"https://summerriversound.github.io/feather-note/#app"}}]}</script>
 <meta name="theme-color" content="#fcf8ee">
 <link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="img/icon-96.png">
@@ -44,8 +45,8 @@
 .hid.bob { animation: bob 1.8s ease-in-out infinite; }
 .hid.flip { transform: scaleX(-1); }
 @keyframes bob { 50% { translate: -50% calc(-50% - 4px); } }
-.head { position: absolute; top: 14px; left: 0; right: 0; display: grid; justify-items: center; gap: 2px; pointer-events: none; z-index: 3; }
-.head b { font-size: 26px; color: var(--ink); text-shadow: 0 2px 0 var(--cream); }
+.head { position: absolute; top: 18px; left: 16px; right: 16px; display: grid; justify-items: center; gap: 6px; text-align: center; pointer-events: none; z-index: 3; }
+.head h1 { font-size: clamp(20px, 6.2vw, 24px); line-height: 1.35; color: var(--ink); text-shadow: 0 2px 0 var(--cream); }
 .vf { position: absolute; width: 28%; aspect-ratio: 1; left: 50%; top: 52%; transform: translate(-50%, -50%); pointer-events: none; transition: width .15s; z-index: 4; }
 .vf i { position: absolute; width: 22%; height: 22%; border: 3px solid var(--ink); }
 .vf i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; } .vf i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
@@ -55,8 +56,9 @@
 .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 5; }
 .flash.on { opacity: .85; transition: none; }
 .dexbar { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px; z-index: 3; max-width: 360px; margin: 0 auto; }
-.stage .hint { color: var(--ink); text-shadow: 0 2px 0 var(--cream); z-index: 3; }
-.result .slots { margin-bottom: 4px; }
+:lang(en) .head h1 { font-size: clamp(16px, 5.2vw, 19px); }  /* one line */
+.stage .hint { position: static; padding: 0 8px; background: var(--cream); color: var(--ink); text-shadow: none; text-wrap: balance; }
+.result .slots { margin: 6px 0 4px; }
 .plate { position: absolute; left: 50%; top: 50%; width: min(52%, 240px); transform: translate(-50%, -50%); padding: 10px; text-align: center; font-size: 15px; transition: transform .5s var(--bounce), opacity .3s; }
 .plate img { width: 100%; background: var(--wash); border: 2px solid var(--ink); }
 .cands { position: absolute; left: 50%; top: 52%; width: min(86%, 380px); transform: translate(-50%, -50%); display: grid; gap: 8px; transition: transform .5s var(--bounce), opacity .3s; }
@@ -68,85 +70,112 @@
 .grid .mini > div { transition: background .3s; }
 .stamps { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); display: grid; gap: 14px; justify-items: center; width: 90%; }
 .stamp { font-weight: 700; font-size: 20px; border: 3px solid var(--field); color: var(--field); background: var(--cream); padding: 6px 18px; transition: transform .4s var(--bounce), opacity .2s; }
+@media (max-width: 640px) { .stamps { top: 40%; } }  /* clear of the closing window; on a short phone they give way to it */
+@media (max-width: 640px) and (max-height: 780px) { .stamps { top: 52%; transition: opacity .2s; } .scene:has(.end.on) .stamps { opacity: 0 !important; } }
+/* the gold focus ring is too faint on cream: ink there, gold stays on the dark footer */
+:focus-visible { outline-color: var(--ink); }
+.foot :focus-visible { outline-color: var(--gold); }
+.icons :focus-visible { outline-color: var(--cream); }
+/* the scroll moves these from the script, which site.css's own rule cannot stop */
+@media (prefers-reduced-motion: reduce) { #pano, .story .flyer { transform: none !important; } }
 </style>
+<noscript><style>
+/* without the script: the words and the store buttons in one plain column, no empty scene to photograph */
+.hero, .hero .stage, .story, .story .scene { height: auto !important; overflow: visible; }
+.hero { display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; }
+.hero > .main { position: static; transform: none; width: auto; margin: 0; }
+.hero .stage { aspect-ratio: auto !important; padding: 28px 16px 16px; display: grid; gap: 16px; }
+.head, .result, .story .scene, .story .cap, .story .end { position: static; transform: none; }
+.hero #w-about { display: block !important; position: static; width: calc(100% - 32px); max-width: 440px; margin: 0 auto; }
+.hero #w-about, .hero > noscript { order: 1; }
+.result { width: 100%; }
+.story .scene { display: grid; gap: 16px; padding: 20px 0; }
+.story .cap, .story .end { margin: 0 auto; }
+.stage canvas, .vf, .flash, .head .hint, .dexbar, .result .band, .result .acts, .result .bridge, .end .bridge, #pano,
+.icons, .taskbar, #w-about button, #w-about .stores { display: none !important; }
+@media (min-width: 900px) { .hero { padding-top: 16px; } .hero > .main { width: 480px; margin: 0 auto; } }
+</style></noscript>
 </head>
 <body>
 <header class="bar">
-  <a class="me" href="en/#hero"><img class="pix" src="img/icon.png" alt=""><span data-t="name"></span></a>
+  <a class="me" href="en/#hero"><img class="pix" src="img/icon.png" alt=""><span data-t="name">Feather Note</span></a>
   <span class="gap"></span>
   <div class="langs" role="group" aria-label="Language"><a href="ko/" hreflang="ko" lang="ko">KO</a><a href="en/" hreflang="en" lang="en" aria-current="true">EN</a><a href="ja/" hreflang="ja" lang="ja">JA</a></div>
-  <div class="stores" data-stores="bar"><a class="btn small" href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">Download now</a><span class="btn small" role="link" aria-disabled="true" tabindex="0" data-soon>Google Play · Coming soon</span></div>
+  <div class="stores" data-stores="bar"><a class="btn small" href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">Download on the App Store</a><a class="btn small" href="https://play.google.com/store/apps/details?id=com.feathernote.app&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dfeathernote-bar" rel="noopener">Get it on Google Play</a></div>
 </header>
 
 <section class="hero" id="hero">
   <nav class="icons desk">
-    <button class="ico" type="button" data-open="w-about"><span class="pic"><img class="pix" src="img/icon.png" alt=""></span><span data-t="wAbout"></span></button>
-    <button class="ico" type="button" data-open="w-dex"><span class="pic"><img class="pix" id="dexIcon" src="img/icon.png" alt=""></span><span data-t="wDex"></span></button>
-    <button class="ico" type="button" data-open="w-other"><span class="pic"><img class="pix" src="img/other.png" alt=""></span><span data-t="other"></span></button>
-    <button class="ico" type="button" data-open="w-legal"><span class="pic"><b>?</b></span><span data-t="wLegal"></span></button>
+    <button class="ico" type="button" data-open="w-about"><span class="pic"><img class="pix" src="img/icon.png" alt=""></span><span data-t="wAbout">About</span></button>
+    <button class="ico" type="button" data-open="w-dex"><span class="pic"><img class="pix" id="dexIcon" src="img/icon.png" alt=""></span><span data-t="wDex">My dex</span></button>
+    <button class="ico" type="button" data-open="w-other"><span class="pic"><img class="pix" src="img/other.png" alt=""></span><span data-t="other">TCG Pack Simulator</span></button>
+    <button class="ico" type="button" data-open="w-legal"><span class="pic"><b>?</b></span><span data-t="wLegal">Help</span></button>
   </nav>
 
   <div class="win dwin desk" id="w-about" style="right:40px;top:36px">
-    <div class="band"><span data-t="wAboutTitle"></span><button type="button" data-t-label="close">×</button></div>
-    <ul><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li></ul>
-    <div class="stores" data-stores="desk" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">Download now</a><span class="btn " role="link" aria-disabled="true" tabindex="0" data-soon>Google Play · Coming soon</span></div>
+    <div class="band"><span data-t="wAboutTitle">What is Feather Note?</span><button type="button" data-t-label="close" aria-label="Close">×</button></div>
+    <ul><li data-t="f1">Photograph a bird and it gets its name; that photo becomes its dex plate.</li><li data-t="f2">Identification runs on your phone, no internet needed.</li><li data-t="f3">783 species across eight realms of the world.</li><li data-t="f4">No account, no ads, one purchase.</li></ul>
+    <div class="stores" data-stores="desk" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">Download on the App Store</a><a class="btn " href="https://play.google.com/store/apps/details?id=com.feathernote.app&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dfeathernote-desk" rel="noopener">Get it on Google Play</a></div>
   </div>
   <div class="win dwin desk" id="w-dex" style="right:60px;bottom:64px" hidden>
-    <div class="band"><span data-t="wDex"></span><button type="button" data-t-label="close">×</button></div>
+    <div class="band"><span data-t="wDex">My dex</span><button type="button" data-t-label="close" aria-label="Close">×</button></div>
     <div class="mini" id="dex"></div>
     <p id="dexCount" style="margin-top:8px"></p>
   </div>
   <div class="win dwin desk" id="w-other" style="left:140px;bottom:64px" hidden>
-    <div class="band"><span data-t="other"></span><button type="button" data-t-label="close">×</button></div>
-    <a class="bridge" style="border:0;padding:0" data-other href="https://summerriversound.github.io/cardkkang/en/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat"></span><br><b data-t="otherGo"></b></span></a>
+    <div class="band"><span data-t="other">TCG Pack Simulator</span><button type="button" data-t-label="close" aria-label="Close">×</button></div>
+    <a class="bridge" style="border:0;padding:0" data-other href="https://summerriversound.github.io/cardkkang/en/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat">Pull the birds you photographed from card packs?</span><br><b data-t="otherGo">See TCG Pack Simulator →</b></span></a>
   </div>
   <div class="win dwin desk" id="w-legal" style="left:140px;top:300px" hidden>
-    <div class="band"><span data-t="wLegal"></span><button type="button" data-t-label="close">×</button></div>
-    <ul><li><a href="privacy.html" data-t="privacy"></a></li><li><a href="support.html" data-t="support"></a></li></ul>
+    <div class="band"><span data-t="wLegal">Help</span><button type="button" data-t-label="close" aria-label="Close">×</button></div>
+    <ul><li><a href="privacy.html" data-t="privacy">Privacy Policy</a></li><li><a href="support.html" data-t="support">Support</a></li></ul>
   </div>
 
+  <noscript><p data-t="noscript" style="padding:12px 20px;background:var(--cream);text-align:center;font-size:13px">Turn on JavaScript to photograph the hidden birds on this page.</p></noscript>
   <div class="win main">
-    <div class="band"><span data-t="name"></span><span data-t="shootTab"></span></div>
+    <div class="band"><span data-t="name">Feather Note</span><span data-t="shootTab">Photograph</span></div>
     <div class="stage" id="stage">
       <canvas class="back"></canvas>
       <canvas class="front"></canvas>
-      <div class="head"><b data-t="name"></b></div>
+      <div class="head"><h1 data-t="h1">Photograph a bird, get its name</h1><p class="hint" data-t="hint">Photograph the three hidden birds</p></div>
       <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="flash"></div>
       <div class="toast" role="status"></div>
-      <p class="hint" style="top:56px" data-t="hint"></p>
       <div class="win dexbar"><div class="slots"></div></div>
       <div class="win result">
-        <div class="band"><span data-t="resultTitle"></span><button class="btn ghost small again" type="button" data-t="again" style="min-height:28px;padding:0 8px"></button></div>
-        <div class="acts" style="display:flex;gap:8px"><button class="btn gold share" type="button"><img class="ic" src="img/share.png" alt="" style="width:32px;height:34px;image-rendering:pixelated;margin:-6px 0"><span data-t="share"></span></button></div>
-        <p class="lead" data-t="resultBody"></p>
-        <div class="stores" data-stores="hero"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">Download now</a><span class="btn " role="link" aria-disabled="true" tabindex="0" data-soon>Google Play · Coming soon</span></div>
-        <a class="bridge" data-other href="https://summerriversound.github.io/cardkkang/en/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat"></span><br><b data-t="otherGo"></b></span></a>
+        <div class="band"><span data-t="resultTitle">Three entries filled!</span><button class="btn ghost small again" type="button" data-t="again" style="min-height:28px;padding:0 8px">Find again</button></div>
+        <div class="acts" style="display:flex;gap:8px"><button class="btn gold share" type="button"><img class="ic" src="img/share.png" alt="" style="width:32px;height:34px;image-rendering:pixelated;margin:-6px 0"><span data-t="share">Share</span></button></div>
+        <p class="lead" data-t="resultBody">In the app, pick a bird photo and the model on your phone suggests its name. Eight realms, 783 species.</p>
+        <div class="stores" data-stores="hero"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">Download on the App Store</a><a class="btn " href="https://play.google.com/store/apps/details?id=com.feathernote.app&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dfeathernote-hero" rel="noopener">Get it on Google Play</a></div>
+        <a class="bridge" data-other href="https://summerriversound.github.io/cardkkang/en/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat">Pull the birds you photographed from card packs?</span><br><b data-t="otherGo">See TCG Pack Simulator →</b></span></a>
       </div>
     </div>
   </div>
-  <div class="taskbar desk"><span data-t="name"></span><span data-t="deskHint"></span></div>
+  <div class="taskbar desk"><span data-t="name">Feather Note</span><span data-t="deskHint">Click the icons · drag windows by their bar</span></div>
 </section>
 
 <section class="story" id="story" aria-label="">
   <div class="scene" style="background:#dce5e8">
     <canvas class="layer pix" id="pano" style="inset:0;width:200%;height:100%"></canvas>
-    <div class="win cap"><div class="step"></div><h2></h2><p></p></div>
+    <div class="win cap"><div class="step">1 / 4</div><h2 data-t="s1h">One photo, one specimen</h2><p data-t="s1p">Photograph a bird and it gets its name; that one shot becomes a plate in your dex.</p></div>
+    <div class="win cap"><div class="step">2 / 4</div><h2 data-t="s2h">Identified on your phone</h2><p data-t="s2p">No internet needed: the model on your phone suggests names. When it isn't sure, it shows three candidates.</p></div>
+    <div class="win cap"><div class="step">3 / 4</div><h2 data-t="s3h">Eight realms, 783 species</h2><p data-t="s3p">Your dex follows where you live, with progress by region and badges along the way.</p></div>
+    <div class="win cap"><div class="step">4 / 4</div><h2 data-t="s4h">No account, only this phone</h2><p data-t="s4p">No feed, no followers, no ads. Buy it once and it's yours.</p></div>
     <div class="actors"></div>
     <div class="win end">
-      <div class="band"><span data-t="name"></span><span data-t="platforms"></span></div>
-      <p class="lead" data-t="endBody" style="font-size:14px"></p>
-      <div class="stores" data-stores="story" style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">Download now</a><span class="btn " role="link" aria-disabled="true" tabindex="0" data-soon>Google Play · Coming soon</span></div>
-      <a class="bridge" data-other href="https://summerriversound.github.io/cardkkang/en/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat"></span><br><b data-t="otherGo"></b></span></a>
+      <div class="band"><span data-t="name">Feather Note</span><span data-t="platforms">iPhone · Android</span></div>
+      <p class="lead" data-t="endBody" style="font-size:14px">For iPhone (iOS 16.4 or later) and Android (10 or later). US$2.99.</p>
+      <div class="stores" data-stores="story" style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">Download on the App Store</a><a class="btn " href="https://play.google.com/store/apps/details?id=com.feathernote.app&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dfeathernote-story" rel="noopener">Get it on Google Play</a></div>
+      <a class="bridge" data-other href="https://summerriversound.github.io/cardkkang/en/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat">Pull the birds you photographed from card packs?</span><br><b data-t="otherGo">See TCG Pack Simulator →</b></span></a>
     </div>
   </div>
 </section>
 
 <footer class="foot">
   <div class="in">
-    <a class="win other bridge" data-other href="https://summerriversound.github.io/cardkkang/en/" style="border-top:2px solid var(--ink)"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat"></span><br><b data-t="otherGo"></b></span></a>
-    <nav><a href="privacy.html" data-t="privacy"></a><a href="support.html" data-t="support"></a></nav>
-    <small data-t="credits"></small>
+    <a class="win other bridge" data-other href="https://summerriversound.github.io/cardkkang/en/" style="border-top:2px solid var(--ink)"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat">Pull the birds you photographed from card packs?</span><br><b data-t="otherGo">See TCG Pack Simulator →</b></span></a>
+    <nav><a href="privacy.html" data-t="privacy">Privacy Policy</a><a href="support.html" data-t="support">Support</a></nav>
+    <small data-t="credits">© 2026 SummerRiversound · Font: Galmuri (SIL OFL 1.1)</small>
   </div>
 </footer>
 

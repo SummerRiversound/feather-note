@@ -49,10 +49,12 @@
         const u = new URL(location.href); u.searchParams.set("lang", l); location.replace(u);
       });
     },
-    // Buttons for every store the app is on; a store without a page yet shows 곧 출시 and only wiggles.
+    // Buttons for every store the app is on, an Android phone's own store first; a store without a page yet
+    // shows 곧 출시 and only wiggles.
     stores(app, spot, cls) {
       const L = window.SITE_LINKS[app];
-      return ["appStore", "play"].filter(k => L[k]).map(k => {
+      const order = /Android/.test(navigator.userAgent) ? ["play", "appStore"] : ["appStore", "play"];
+      return order.filter(k => L[k]).map(k => {
         const s = L[k], label = window.DATA.stores[k][lang][s.state];  // the labels live in stores.json
         if (s.state === "soon") return `<span class="btn ${cls || ""}" role="link" aria-disabled="true" tabindex="0" data-soon>${label}</span>`;
         const href = k === "appStore"

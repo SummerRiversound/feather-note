@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>새찍도감 · Feather Note</title>
-<meta name="description" content="새를 찍으면 이름이 붙고, 그 한 장이 도감이 되는 탐조 도감 앱. 계정 없이, 판별은 기기 안에서.">
+<title>새찍도감 · Feather Note — 사진으로 새 이름 찾기</title>
+<meta name="description" content="탐조하다 만난 새를 찍으면 기기 안의 판별 모델이 이름 후보를 보여 주고, 그 한 장이 내 도감의 한 칸을 채워요. 여덟 권역 783종, 판별은 인터넷 없이. iPhone·Android 앱.">
 <link rel="canonical" href="https://summerriversound.github.io/feather-note/">
 <link rel="alternate" hreflang="ko" href="https://summerriversound.github.io/feather-note/ko/">
 <link rel="alternate" hreflang="en" href="https://summerriversound.github.io/feather-note/en/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="새찍도감">
 <meta property="og:url" content="https://summerriversound.github.io/feather-note/">
-<meta property="og:title" content="새찍도감 · Feather Note">
+<meta property="og:title" content="새찍도감 · Feather Note — 사진으로 새 이름 찾기">
 <meta property="og:description" content="찍으면 채워지는 새 도감. 지금 사이트에서 숨은 새를 찍어 보세요.">
 <meta property="og:image" content="https://summerriversound.github.io/feather-note/img/og-ko.png">
 <meta property="og:image:width" content="1200">
@@ -23,11 +23,12 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="새찍도감 · Feather Note">
+<meta name="twitter:title" content="새찍도감 · Feather Note — 사진으로 새 이름 찾기">
 <meta name="twitter:description" content="찍으면 채워지는 새 도감. 지금 사이트에서 숨은 새를 찍어 보세요.">
 <meta name="twitter:image" content="https://summerriversound.github.io/feather-note/img/og-ko.png">
 <meta name="twitter:image:alt" content="새찍도감 이름과 뷰파인더 속 참새, 도감 칸에 담긴 새 세 마리">
 <meta name="apple-itunes-app" content="app-id=6822205220, app-argument=https://summerriversound.github.io/feather-note/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MobileApplication","@id":"https://summerriversound.github.io/feather-note/#app","name":"새찍도감","alternateName":["Feather Note"],"description":"새를 찍으면 기기 안의 판별 모델이 이름 후보를 보여 주고, 그 한 장이 내 도감의 한 칸을 채우는 탐조 앱. 여덟 권역 783종. 계정도 광고도 없고, 한 번 사면 끝이에요.","applicationCategory":"ReferenceApplication","operatingSystem":"iOS 16.4+, Android 10+","image":"https://summerriversound.github.io/feather-note/img/icon.png","offers":{"@type":"Offer","price":"4400","priceCurrency":"KRW","url":"https://apps.apple.com/app/id6822205220"},"publisher":{"@type":"Organization","name":"SummerRiversound"},"installUrl":["https://apps.apple.com/app/id6822205220","https://play.google.com/store/apps/details?id=com.feathernote.app"]},{"@type":"WebSite","@id":"https://summerriversound.github.io/feather-note/#site","url":"https://summerriversound.github.io/feather-note/","name":"새찍도감","inLanguage":["ko","en","ja"],"publisher":{"@type":"Organization","name":"SummerRiversound"}},{"@type":"WebPage","@id":"https://summerriversound.github.io/feather-note/#page","url":"https://summerriversound.github.io/feather-note/","name":"새찍도감 · Feather Note — 사진으로 새 이름 찾기","description":"탐조하다 만난 새를 찍으면 기기 안의 판별 모델이 이름 후보를 보여 주고, 그 한 장이 내 도감의 한 칸을 채워요. 여덟 권역 783종, 판별은 인터넷 없이. iPhone·Android 앱.","inLanguage":"ko","isPartOf":{"@id":"https://summerriversound.github.io/feather-note/#site"},"about":{"@id":"https://summerriversound.github.io/feather-note/#app"}}]}</script>
 <meta name="theme-color" content="#fcf8ee">
 <link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="img/icon-96.png">
@@ -43,8 +44,8 @@
 .hid.bob { animation: bob 1.8s ease-in-out infinite; }
 .hid.flip { transform: scaleX(-1); }
 @keyframes bob { 50% { translate: -50% calc(-50% - 4px); } }
-.head { position: absolute; top: 14px; left: 0; right: 0; display: grid; justify-items: center; gap: 2px; pointer-events: none; z-index: 3; }
-.head b { font-size: 26px; color: var(--ink); text-shadow: 0 2px 0 var(--cream); }
+.head { position: absolute; top: 18px; left: 16px; right: 16px; display: grid; justify-items: center; gap: 6px; text-align: center; pointer-events: none; z-index: 3; }
+.head h1 { font-size: clamp(20px, 6.2vw, 24px); line-height: 1.35; color: var(--ink); text-shadow: 0 2px 0 var(--cream); }
 .vf { position: absolute; width: 28%; aspect-ratio: 1; left: 50%; top: 52%; transform: translate(-50%, -50%); pointer-events: none; transition: width .15s; z-index: 4; }
 .vf i { position: absolute; width: 22%; height: 22%; border: 3px solid var(--ink); }
 .vf i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; } .vf i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
@@ -54,8 +55,9 @@
 .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 5; }
 .flash.on { opacity: .85; transition: none; }
 .dexbar { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px; z-index: 3; max-width: 360px; margin: 0 auto; }
-.stage .hint { color: var(--ink); text-shadow: 0 2px 0 var(--cream); z-index: 3; }
-.result .slots { margin-bottom: 4px; }
+:lang(en) .head h1 { font-size: clamp(16px, 5.2vw, 19px); }  /* one line */
+.stage .hint { position: static; padding: 0 8px; background: var(--cream); color: var(--ink); text-shadow: none; text-wrap: balance; }
+.result .slots { margin: 6px 0 4px; }
 .plate { position: absolute; left: 50%; top: 50%; width: min(52%, 240px); transform: translate(-50%, -50%); padding: 10px; text-align: center; font-size: 15px; transition: transform .5s var(--bounce), opacity .3s; }
 .plate img { width: 100%; background: var(--wash); border: 2px solid var(--ink); }
 .cands { position: absolute; left: 50%; top: 52%; width: min(86%, 380px); transform: translate(-50%, -50%); display: grid; gap: 8px; transition: transform .5s var(--bounce), opacity .3s; }
@@ -67,85 +69,112 @@
 .grid .mini > div { transition: background .3s; }
 .stamps { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); display: grid; gap: 14px; justify-items: center; width: 90%; }
 .stamp { font-weight: 700; font-size: 20px; border: 3px solid var(--field); color: var(--field); background: var(--cream); padding: 6px 18px; transition: transform .4s var(--bounce), opacity .2s; }
+@media (max-width: 640px) { .stamps { top: 40%; } }  /* clear of the closing window; on a short phone they give way to it */
+@media (max-width: 640px) and (max-height: 780px) { .stamps { top: 52%; transition: opacity .2s; } .scene:has(.end.on) .stamps { opacity: 0 !important; } }
+/* the gold focus ring is too faint on cream: ink there, gold stays on the dark footer */
+:focus-visible { outline-color: var(--ink); }
+.foot :focus-visible { outline-color: var(--gold); }
+.icons :focus-visible { outline-color: var(--cream); }
+/* the scroll moves these from the script, which site.css's own rule cannot stop */
+@media (prefers-reduced-motion: reduce) { #pano, .story .flyer { transform: none !important; } }
 </style>
+<noscript><style>
+/* without the script: the words and the store buttons in one plain column, no empty scene to photograph */
+.hero, .hero .stage, .story, .story .scene { height: auto !important; overflow: visible; }
+.hero { display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; }
+.hero > .main { position: static; transform: none; width: auto; margin: 0; }
+.hero .stage { aspect-ratio: auto !important; padding: 28px 16px 16px; display: grid; gap: 16px; }
+.head, .result, .story .scene, .story .cap, .story .end { position: static; transform: none; }
+.hero #w-about { display: block !important; position: static; width: calc(100% - 32px); max-width: 440px; margin: 0 auto; }
+.hero #w-about, .hero > noscript { order: 1; }
+.result { width: 100%; }
+.story .scene { display: grid; gap: 16px; padding: 20px 0; }
+.story .cap, .story .end { margin: 0 auto; }
+.stage canvas, .vf, .flash, .head .hint, .dexbar, .result .band, .result .acts, .result .bridge, .end .bridge, #pano,
+.icons, .taskbar, #w-about button, #w-about .stores { display: none !important; }
+@media (min-width: 900px) { .hero { padding-top: 16px; } .hero > .main { width: 480px; margin: 0 auto; } }
+</style></noscript>
 </head>
 <body>
 <header class="bar">
-  <a class="me" href="#hero"><img class="pix" src="img/icon.png" alt=""><span data-t="name"></span></a>
+  <a class="me" href="#hero"><img class="pix" src="img/icon.png" alt=""><span data-t="name">새찍도감</span></a>
   <span class="gap"></span>
   <div class="langs" role="group" aria-label="Language"><a href="ko/" hreflang="ko" lang="ko" aria-current="true">KO</a><a href="en/" hreflang="en" lang="en">EN</a><a href="ja/" hreflang="ja" lang="ja">JA</a></div>
-  <div class="stores" data-stores="bar"><a class="btn small" href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">지금 다운로드</a><span class="btn small" role="link" aria-disabled="true" tabindex="0" data-soon>Google Play · 곧 출시</span></div>
+  <div class="stores" data-stores="bar"><a class="btn small" href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">App Store에서 받기</a><a class="btn small" href="https://play.google.com/store/apps/details?id=com.feathernote.app&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dfeathernote-bar" rel="noopener">Google Play에서 받기</a></div>
 </header>
 
 <section class="hero" id="hero">
   <nav class="icons desk">
-    <button class="ico" type="button" data-open="w-about"><span class="pic"><img class="pix" src="img/icon.png" alt=""></span><span data-t="wAbout"></span></button>
-    <button class="ico" type="button" data-open="w-dex"><span class="pic"><img class="pix" id="dexIcon" src="img/icon.png" alt=""></span><span data-t="wDex"></span></button>
-    <button class="ico" type="button" data-open="w-other"><span class="pic"><img class="pix" src="img/other.png" alt=""></span><span data-t="other"></span></button>
-    <button class="ico" type="button" data-open="w-legal"><span class="pic"><b>?</b></span><span data-t="wLegal"></span></button>
+    <button class="ico" type="button" data-open="w-about"><span class="pic"><img class="pix" src="img/icon.png" alt=""></span><span data-t="wAbout">소개</span></button>
+    <button class="ico" type="button" data-open="w-dex"><span class="pic"><img class="pix" id="dexIcon" src="img/icon.png" alt=""></span><span data-t="wDex">내 도감</span></button>
+    <button class="ico" type="button" data-open="w-other"><span class="pic"><img class="pix" src="img/other.png" alt=""></span><span data-t="other">카드깡 시뮬레이터</span></button>
+    <button class="ico" type="button" data-open="w-legal"><span class="pic"><b>?</b></span><span data-t="wLegal">도움말</span></button>
   </nav>
 
   <div class="win dwin desk" id="w-about" style="right:40px;top:36px">
-    <div class="band"><span data-t="wAboutTitle"></span><button type="button" data-t-label="close">×</button></div>
-    <ul><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li></ul>
-    <div class="stores" data-stores="desk" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">지금 다운로드</a><span class="btn " role="link" aria-disabled="true" tabindex="0" data-soon>Google Play · 곧 출시</span></div>
+    <div class="band"><span data-t="wAboutTitle">새찍도감은?</span><button type="button" data-t-label="close" aria-label="닫기">×</button></div>
+    <ul><li data-t="f1">새를 찍으면 이름이 붙고, 그 한 장이 도감이 돼요.</li><li data-t="f2">판별은 기기 안에서, 인터넷 없이 끝나요.</li><li data-t="f3">전 세계 여덟 권역, 783종.</li><li data-t="f4">계정도 광고도 없고, 한 번 사면 끝이에요.</li></ul>
+    <div class="stores" data-stores="desk" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">App Store에서 받기</a><a class="btn " href="https://play.google.com/store/apps/details?id=com.feathernote.app&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dfeathernote-desk" rel="noopener">Google Play에서 받기</a></div>
   </div>
   <div class="win dwin desk" id="w-dex" style="right:60px;bottom:64px" hidden>
-    <div class="band"><span data-t="wDex"></span><button type="button" data-t-label="close">×</button></div>
+    <div class="band"><span data-t="wDex">내 도감</span><button type="button" data-t-label="close" aria-label="닫기">×</button></div>
     <div class="mini" id="dex"></div>
     <p id="dexCount" style="margin-top:8px"></p>
   </div>
   <div class="win dwin desk" id="w-other" style="left:140px;bottom:64px" hidden>
-    <div class="band"><span data-t="other"></span><button type="button" data-t-label="close">×</button></div>
-    <a class="bridge" style="border:0;padding:0" data-other href="https://summerriversound.github.io/cardkkang/ko/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat"></span><br><b data-t="otherGo"></b></span></a>
+    <div class="band"><span data-t="other">카드깡 시뮬레이터</span><button type="button" data-t-label="close" aria-label="닫기">×</button></div>
+    <a class="bridge" style="border:0;padding:0" data-other href="https://summerriversound.github.io/cardkkang/ko/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat">찍은 새를 카드 팩에서 뽑아 볼까요?</span><br><b data-t="otherGo">카드깡 시뮬레이터 보러 가기 →</b></span></a>
   </div>
   <div class="win dwin desk" id="w-legal" style="left:140px;top:300px" hidden>
-    <div class="band"><span data-t="wLegal"></span><button type="button" data-t-label="close">×</button></div>
-    <ul><li><a href="privacy.html" data-t="privacy"></a></li><li><a href="support.html" data-t="support"></a></li></ul>
+    <div class="band"><span data-t="wLegal">도움말</span><button type="button" data-t-label="close" aria-label="닫기">×</button></div>
+    <ul><li><a href="privacy.html" data-t="privacy">개인정보 처리방침</a></li><li><a href="support.html" data-t="support">지원</a></li></ul>
   </div>
 
+  <noscript><p data-t="noscript" style="padding:12px 20px;background:var(--cream);text-align:center;font-size:13px">새 찍기 체험은 JavaScript를 켜면 움직여요.</p></noscript>
   <div class="win main">
-    <div class="band"><span data-t="name"></span><span data-t="shootTab"></span></div>
+    <div class="band"><span data-t="name">새찍도감</span><span data-t="shootTab">새 찍기</span></div>
     <div class="stage" id="stage">
       <canvas class="back"></canvas>
       <canvas class="front"></canvas>
-      <div class="head"><b data-t="name"></b></div>
+      <div class="head"><h1 data-t="h1">찍으면 이름이 붙는 새 도감</h1><p class="hint" data-t="hint">풍경 속에 숨은 새 세 마리를 찾아서 찍어 보세요</p></div>
       <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="flash"></div>
       <div class="toast" role="status"></div>
-      <p class="hint" style="top:56px" data-t="hint"></p>
       <div class="win dexbar"><div class="slots"></div></div>
       <div class="win result">
-        <div class="band"><span data-t="resultTitle"></span><button class="btn ghost small again" type="button" data-t="again" style="min-height:28px;padding:0 8px"></button></div>
-        <div class="acts" style="display:flex;gap:8px"><button class="btn gold share" type="button"><img class="ic" src="img/share.png" alt="" style="width:32px;height:34px;image-rendering:pixelated;margin:-6px 0"><span data-t="share"></span></button></div>
-        <p class="lead" data-t="resultBody"></p>
-        <div class="stores" data-stores="hero"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">지금 다운로드</a><span class="btn " role="link" aria-disabled="true" tabindex="0" data-soon>Google Play · 곧 출시</span></div>
-        <a class="bridge" data-other href="https://summerriversound.github.io/cardkkang/ko/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat"></span><br><b data-t="otherGo"></b></span></a>
+        <div class="band"><span data-t="resultTitle">도감 세 칸을 채웠어요!</span><button class="btn ghost small again" type="button" data-t="again" style="min-height:28px;padding:0 8px">다시 찾기</button></div>
+        <div class="acts" style="display:flex;gap:8px"><button class="btn gold share" type="button"><img class="ic" src="img/share.png" alt="" style="width:32px;height:34px;image-rendering:pixelated;margin:-6px 0"><span data-t="share">공유</span></button></div>
+        <p class="lead" data-t="resultBody">앱에서는 새 사진을 고르면 기기 안의 판별 모델이 이름 후보를 보여 줘요. 여덟 권역, 783종.</p>
+        <div class="stores" data-stores="hero"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">App Store에서 받기</a><a class="btn " href="https://play.google.com/store/apps/details?id=com.feathernote.app&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dfeathernote-hero" rel="noopener">Google Play에서 받기</a></div>
+        <a class="bridge" data-other href="https://summerriversound.github.io/cardkkang/ko/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat">찍은 새를 카드 팩에서 뽑아 볼까요?</span><br><b data-t="otherGo">카드깡 시뮬레이터 보러 가기 →</b></span></a>
       </div>
     </div>
   </div>
-  <div class="taskbar desk"><span data-t="name"></span><span data-t="deskHint"></span></div>
+  <div class="taskbar desk"><span data-t="name">새찍도감</span><span data-t="deskHint">아이콘을 눌러 보세요 · 창은 띠를 잡고 끌어요</span></div>
 </section>
 
 <section class="story" id="story" aria-label="">
   <div class="scene" style="background:#dce5e8">
     <canvas class="layer pix" id="pano" style="inset:0;width:200%;height:100%"></canvas>
-    <div class="win cap"><div class="step"></div><h2></h2><p></p></div>
+    <div class="win cap"><div class="step">1 / 4</div><h2 data-t="s1h">사진 한 장이 곧 채집</h2><p data-t="s1p">새를 찍으면 이름이 붙고, 그 한 장이 도감의 플레이트가 돼요.</p></div>
+    <div class="win cap"><div class="step">2 / 4</div><h2 data-t="s2h">판별은 기기 안에서</h2><p data-t="s2p">인터넷이 없어도 기기 안의 모델이 후보를 내놓아요. 확실하지 않으면 후보 세 종을 함께 보여 줘요.</p></div>
+    <div class="win cap"><div class="step">3 / 4</div><h2 data-t="s3h">여덟 권역, 783종</h2><p data-t="s3p">사는 곳에 따라 도감이 바뀌고, 지역별 진행도와 배지가 쌓여요.</p></div>
+    <div class="win cap"><div class="step">4 / 4</div><h2 data-t="s4h">계정 없이, 이 기기에만</h2><p data-t="s4p">피드도, 팔로워도, 광고도 없어요. 한 번 사면 끝이에요.</p></div>
     <div class="actors"></div>
     <div class="win end">
-      <div class="band"><span data-t="name"></span><span data-t="platforms"></span></div>
-      <p class="lead" data-t="endBody" style="font-size:14px"></p>
-      <div class="stores" data-stores="story" style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">지금 다운로드</a><span class="btn " role="link" aria-disabled="true" tabindex="0" data-soon>Google Play · 곧 출시</span></div>
-      <a class="bridge" data-other href="https://summerriversound.github.io/cardkkang/ko/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat"></span><br><b data-t="otherGo"></b></span></a>
+      <div class="band"><span data-t="name">새찍도감</span><span data-t="platforms">iPhone · Android</span></div>
+      <p class="lead" data-t="endBody" style="font-size:14px">iPhone(iOS 16.4 이상)과 Android(10 이상)에서 써요. 가격은 4,400원이에요.</p>
+      <div class="stores" data-stores="story" style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn " href="https://apps.apple.com/app/id6822205220?ppid=4d2a11e0-8829-4943-b557-9e6e1e3d39fe" rel="noopener">App Store에서 받기</a><a class="btn " href="https://play.google.com/store/apps/details?id=com.feathernote.app&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dfeathernote-story" rel="noopener">Google Play에서 받기</a></div>
+      <a class="bridge" data-other href="https://summerriversound.github.io/cardkkang/ko/"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat">찍은 새를 카드 팩에서 뽑아 볼까요?</span><br><b data-t="otherGo">카드깡 시뮬레이터 보러 가기 →</b></span></a>
     </div>
   </div>
 </section>
 
 <footer class="foot">
   <div class="in">
-    <a class="win other bridge" data-other href="https://summerriversound.github.io/cardkkang/ko/" style="border-top:2px solid var(--ink)"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat"></span><br><b data-t="otherGo"></b></span></a>
-    <nav><a href="privacy.html" data-t="privacy"></a><a href="support.html" data-t="support"></a></nav>
-    <small data-t="credits"></small>
+    <a class="win other bridge" data-other href="https://summerriversound.github.io/cardkkang/ko/" style="border-top:2px solid var(--ink)"><img class="pix" src="img/other.png" alt=""><span><span data-t="otherWhat">찍은 새를 카드 팩에서 뽑아 볼까요?</span><br><b data-t="otherGo">카드깡 시뮬레이터 보러 가기 →</b></span></a>
+    <nav><a href="privacy.html" data-t="privacy">개인정보 처리방침</a><a href="support.html" data-t="support">지원</a></nav>
+    <small data-t="credits">© 2026 SummerRiversound · 글꼴 갈무리(SIL OFL 1.1)</small>
   </div>
 </footer>
 

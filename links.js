@@ -7,10 +7,11 @@ window.SITE_LINKS = {
   cardkkang: {
     site: "https://summerriversound.github.io/cardkkang/",
     appStore: { id: "6822955757", state: "live", pt: null, ppid: "6511ae59-331c-4852-8b63-a9a481f7bfc4" },
+    play: { id: "com.summerriversound.cardkkang", state: "live" },
   },
   feathernote: {
     site: "https://summerriversound.github.io/feather-note/",
     appStore: { id: "6822205220", state: "live", pt: null, ppid: "4d2a11e0-8829-4943-b557-9e6e1e3d39fe" },
-    play: { id: "com.feathernote.app", state: "soon" },
+    play: { id: "com.feathernote.app", state: "live" },
   },
 };

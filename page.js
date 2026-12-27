@@ -1,66 +1,9 @@
 // 새찍도감 site: find and photograph hidden birds in the hero, the scroll story below, desk windows on wide screens.
 (function () {
-  const T = {
-    ko: {
-      name: "새찍도감", shootTab: "새 찍기", platforms: "iPhone · Android",
-      hint: "풍경 속에 숨은 새 세 마리를 찾아서 찍어 보세요", miss: "아무것도 안 찍혔어요", dup: "이미 도감에 있어요", got: "{no} {n} 등록!",
-      resultTitle: "도감 세 칸을 채웠어요!", again: "다시 찾기",
-      resultBody: "앱에서는 새 사진을 고르면 기기 안의 판별 모델이 이름 후보를 보여 줘요. 여덟 권역, 783종.",
-      other: "카드깡 시뮬레이터", otherWhat: "찍은 새를 카드 팩에서 뽑아 볼까요?", otherGo: "카드깡 시뮬레이터 보러 가기 →",
-      wAbout: "소개", wAboutTitle: "새찍도감은?", wDex: "내 도감", wLegal: "도움말", close: "닫기",
-      dexCount: "783종 중 {n}종", f1: "새를 찍으면 이름이 붙고, 그 한 장이 도감이 돼요.", f2: "판별은 기기 안에서, 인터넷 없이 끝나요.", f3: "전 세계 여덟 권역, 783종.", f4: "계정도 광고도 없고, 한 번 사면 끝이에요.",
-      deskHint: "아이콘을 눌러 보세요 · 창은 띠를 잡고 끌어요",
-      s1h: "사진 한 장이 곧 채집", s1p: "새를 찍으면 이름이 붙고, 그 한 장이 도감의 플레이트가 돼요.",
-      s2h: "판별은 기기 안에서", s2p: "인터넷이 없어도 기기 안의 모델이 후보를 내놓아요. 확실하지 않으면 후보 세 종을 함께 보여 줘요.",
-      s3h: "여덟 권역, 783종", s3p: "사는 곳에 따라 도감이 바뀌고, 지역별 진행도와 배지가 쌓여요.",
-      s4h: "계정 없이, 이 기기에만", s4p: "피드도, 팔로워도, 광고도 없어요. 한 번 사면 끝이에요.",
-      st1: "계정 없음", st2: "광고 없음", st3: "한 번 구매",
-      endBody: "iPhone과 Android에서 만나요.",
-      privacy: "개인정보 처리방침", support: "지원",
-      credits: "© 2026 SummerRiversound · 글꼴 갈무리(SIL OFL 1.1)",
-      share: "공유", shareText: "새찍도감 사이트에서 숨은 새 세 마리를 찍었어요!", copied: "주소를 복사했어요", saved: "그림을 저장했어요",
-    },
-    en: {
-      name: "Feather Note", shootTab: "Photograph", platforms: "iPhone · Android",
-      hint: "Find the three birds hiding in the scene and photograph them", miss: "Nothing in the frame", dup: "Already in your dex", got: "{no} {n} added!",
-      resultTitle: "Three entries filled!", again: "Find again",
-      resultBody: "In the app, pick a bird photo and the model on your phone suggests its name. Eight realms, 783 species.",
-      other: "TCG Pack Simulator", otherWhat: "Pull the birds you photographed from card packs?", otherGo: "See TCG Pack Simulator →",
-      wAbout: "About", wAboutTitle: "What is Feather Note?", wDex: "My dex", wLegal: "Help", close: "Close",
-      dexCount: "{n} of 783 species", f1: "Photograph a bird and it gets its name; that photo becomes its dex plate.", f2: "Identification runs on your phone, no internet needed.", f3: "783 species across eight realms of the world.", f4: "No account, no ads, one purchase.",
-      deskHint: "Click the icons · drag windows by their bar",
-      s1h: "One photo, one specimen", s1p: "Photograph a bird and it gets its name; that one shot becomes a plate in your dex.",
-      s2h: "Identified on your phone", s2p: "No internet needed: the model on your phone suggests names. When it isn't sure, it shows three candidates.",
-      s3h: "Eight realms, 783 species", s3p: "Your dex follows where you live, with progress by region and badges along the way.",
-      s4h: "No account, only this phone", s4p: "No feed, no followers, no ads. Buy it once and it's yours.",
-      st1: "No account", st2: "No ads", st3: "One purchase",
-      endBody: "Coming to iPhone and Android.",
-      privacy: "Privacy Policy", support: "Support",
-      credits: "© 2026 SummerRiversound · Font: Galmuri (SIL OFL 1.1)",
-      share: "Share", shareText: "I found three hidden birds on the Feather Note site!", copied: "Link copied", saved: "Picture saved",
-    },
-    ja: {
-      name: "Feather Note", shootTab: "撮る", platforms: "iPhone・Android",
-      hint: "風景に隠れた鳥を3羽見つけて撮ってみよう", miss: "何も写っていない", dup: "もう図鑑にある", got: "{no} {n} 登録！",
-      resultTitle: "図鑑が3つ埋まった！", again: "もう一度探す",
-      resultBody: "アプリでは鳥の写真を選ぶと、端末の中の判定モデルが名前の候補を出す。8つの地域、783種。",
-      other: "神引きシミュレーター", otherWhat: "撮った鳥をカードパックで引いてみる？", otherGo: "神引きシミュレーターを見る →",
-      wAbout: "紹介", wAboutTitle: "Feather Noteとは", wDex: "わたしの図鑑", wLegal: "ヘルプ", close: "閉じる",
-      dexCount: "783種中{n}種", f1: "鳥を撮ると名前がつき、その一枚が図鑑になる。", f2: "判定は端末の中で、ネットなしで終わる。", f3: "世界の8つの地域、783種。", f4: "アカウントも広告もなく、買い切り。",
-      deskHint: "アイコンをクリック・ウィンドウは帯をつかんで動かす",
-      s1h: "写真一枚がそのまま標本", s1p: "鳥を撮ると名前がつき、その一枚が図鑑のプレートになる。",
-      s2h: "判定は端末の中で", s2p: "ネットがなくても端末の中のモデルが候補を出す。確かでないときは3種を並べて見せる。",
-      s3h: "8つの地域、783種", s3p: "暮らす場所で図鑑が変わり、地域ごとの進み具合とバッジがたまる。",
-      s4h: "アカウントなし、この端末だけに", s4p: "フィードもフォロワーも広告もない。一度買えばそれで終わり。",
-      st1: "アカウントなし", st2: "広告なし", st3: "買い切り",
-      endBody: "iPhoneとAndroidで会おう。",
-      privacy: "プライバシーポリシー", support: "サポート",
-      credits: "© 2026 SummerRiversound · フォント Galmuri（SIL OFL 1.1）",
-      share: "シェア", shareText: "Feather Noteのサイトで隠れた鳥を3羽撮った！", copied: "リンクをコピーした", saved: "画像を保存した",
-    },
-  };
-  const t = k => Site.t(T, k);
+  // the words live in text.json, which tools/site/build.py also writes into the static pages
   const D = window.DATA;
+  const T = D.text;
+  const t = k => Site.t(T, k);
   const realm = D.realms[D.realmFor[Site.lang]];
 
   Site.applyText(T);
@@ -208,7 +151,7 @@
 
   // story: a photo becomes a plate, candidates on the phone, the dex fills, no account
   const story = document.getElementById("story"), scene = story.querySelector(".scene"), actors = scene.querySelector(".actors");
-  const cap = scene.querySelector(".cap"), end = scene.querySelector(".end"), pano = scene.querySelector("#pano");
+  const caps = scene.querySelectorAll(".cap"), end = scene.querySelector(".end"), pano = scene.querySelector("#pano");
   const panoFront = document.createElement("canvas"); paint(pano, panoFront, Math.round(210 * 2 * scene.clientWidth / scene.clientHeight), 210, 4.2);
   pano.getContext("2d").drawImage(panoFront, 0, 0);
   const cast = Site.shuffle(realm.birds);
@@ -224,7 +167,7 @@
   const show = (n, on) => { n.style.opacity = on ? 1 : 0; n.style.transform = `translate(-50%, -50%) scale(${on ? 1 : .6})`; };
   Site.scrub(story, p => {
     const b = p < .25 ? 0 : p < .5 ? 1 : p < .74 ? 2 : 3;
-    if (b !== beat) { beat = b; cap.querySelector(".step").textContent = `${b + 1} / 4`; cap.querySelector("h2").textContent = t(`s${b + 1}h`); cap.querySelector("p").textContent = t(`s${b + 1}p`); story.setAttribute("aria-label", t(`s${b + 1}h`)); }
+    if (b !== beat) { beat = b; caps.forEach((c, i) => { c.hidden = i !== b; }); story.setAttribute("aria-label", t(`s${b + 1}h`)); }
     pano.style.transform = `translateX(${-p * 50}%)`;
     // 1: the camera finds a bird, the shutter, a plate
     const snap = p > .14;
